@@ -280,14 +280,11 @@ export const getUserNotes = async () => {
 // ============================================================
 
 export const getRecommendations = async () => {
-  try {
-    const response = await getData('recommendations');
-    return response;
-  } catch (error) {
-    console.error('Error fetching recommendations:', error);
-    return [];
-  }
+  return getData('intelligence/recommendations');
 };
+
+export const searchMoviesSemantically = (query) =>
+  getData(`intelligence/semantic-search?query=${encodeURIComponent(query)}`);
 
 // ============================================================
 // ✅ ANALYTICS

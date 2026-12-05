@@ -1,153 +1,304 @@
 .lobbyContainer {
+  min-height: 76vh;
+  padding: 48px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 80vh;
-  color: white;
+  gap: 16px;
+  color: #f8fafc;
+  background: #0f172a;
 }
 
-.inputGroup input, .joinGroup input {
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #334155;
+.lobbyContainer h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.lobbyContainer > p {
+  margin: 0 0 12px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.inputGroup {
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.inputGroup input,
+.joinGroup input,
+.videoUrlForm input,
+.chatInputGroup input {
+  min-width: 0;
+  padding: 12px 14px;
+  color: #f8fafc;
   background: #1e293b;
-  color: white;
-  margin-bottom: 20px;
-  width: 300px;
+  border: 1px solid #334155;
+  border-radius: 8px;
 }
 
 .actionButtons {
+  width: min(100%, 440px);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 15px;
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 8px;
 }
 
-.actionButtons button {
-  padding: 12px 24px;
+.actionButtons button,
+.roomActions button,
+.videoUrlForm button,
+.chatInputGroup button {
+  padding: 11px 16px;
+  color: #0f172a;
   background: #38bdf8;
-  border: none;
+  border: 0;
   border-radius: 8px;
   cursor: pointer;
-  font-weight: bold;
-  font-size: 1rem;
-  color: #0f172a;
+  font-weight: 700;
 }
 
-.actionButtons button:disabled {
-  background: #475569;
+.actionButtons button:disabled,
+.videoUrlForm button:disabled,
+.chatInputGroup button:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .divider {
   color: #94a3b8;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
+  text-align: center;
 }
 
-.watchPartyLayout {
-  display: flex;
-  gap: 20px;
-  padding: 20px;
-  height: 90vh;
-  background-color: #0f172a;
-  color: white;
-}
-
-.videoSection {
-  flex: 2;
-  display: flex;
-  flex-direction: column;
-}
-
-.roomHeader {
-  margin-bottom: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.roomHeader span {
-  color: #38bdf8;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.urlInput {
-  padding: 8px;
-  border-radius: 5px;
-  border: 1px solid #334155;
-  background: #1e293b;
-  color: white;
-  width: 50%;
-}
-
-.playerWrapper {
-  flex: 1;
-  background: black;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.sidebar {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  background: #1e293b;
-  border-radius: 10px;
-  padding: 15px;
-}
-
-.participants {
-  margin-bottom: 20px;
-  border-bottom: 1px solid #334155;
-  padding-bottom: 10px;
-}
-
-.participants ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.chatSection {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.chatBox {
-  flex: 1;
-  overflow-y: auto;
-  background: #0f172a;
-  padding: 10px;
-  border-radius: 5px;
-  margin-bottom: 10px;
-}
-
-.chatMessage {
-  margin-bottom: 5px;
-  font-size: 0.9rem;
-}
-
-.chatInputGroup {
+.joinGroup {
   display: flex;
   gap: 10px;
 }
 
-.chatInputGroup input {
+.joinGroup input {
   flex: 1;
-  padding: 8px;
-  border-radius: 5px;
-  border: none;
+  text-transform: uppercase;
 }
 
-.chatInputGroup button {
-  padding: 8px 15px;
-  background: #38bdf8;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: bold;
-  color: #0f172a;
+.errorMessage {
+  width: min(100%, 440px);
+  padding: 12px;
+  color: #fecaca;
+  background: #7f1d1d;
+  border-radius: 8px;
+}
+
+.watchPartyLayout {
+  min-height: 78vh;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 0.85fr);
+  gap: 20px;
+  padding: 24px;
+  color: #f8fafc;
+  background: #0f172a;
+}
+
+.videoSection {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.roomHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.roomHeader h2,
+.roomHeader p {
+  margin: 0;
+}
+
+.roomHeader p {
+  margin-top: 5px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.roomHeader h2 span {
+  color: #38bdf8;
+  letter-spacing: 2px;
+}
+
+.roomActions {
+  display: flex;
+  gap: 8px;
+}
+
+.roomActions .leaveButton {
+  color: #fee2e2;
+  background: #7f1d1d;
+}
+
+.videoUrlForm {
+  display: flex;
+  gap: 10px;
+}
+
+.videoUrlForm input {
+  flex: 1;
+}
+
+.playerWrapper {
+  min-height: 360px;
+  flex: 1;
+  overflow: hidden;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+}
+
+.playerEmptyState {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.sidebar {
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.participants {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #334155;
+}
+
+.participants h3,
+.chatSection h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.participants h3 span {
+  color: #94a3b8;
+}
+
+.participants ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.participants li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.onlineDot {
+  width: 9px;
+  height: 9px;
+  background: #34d399;
+  border-radius: 50%;
+}
+
+.hostBadge {
+  margin-left: auto;
+  padding: 3px 8px;
+  color: #bae6fd;
+  background: #075985;
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+.chatSection {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+}
+
+.chatBox {
+  min-height: 200px;
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  background: #0f172a;
+  border-radius: 8px;
+}
+
+.chatMessage {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.chatMessage strong {
+  color: #7dd3fc;
+  font-size: 0.86rem;
+}
+
+.chatMessage p {
+  margin: 3px 0 0;
+  color: #e2e8f0;
+}
+
+.chatEmptyState {
+  color: #94a3b8;
+  text-align: center;
+}
+
+.chatInputGroup {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chatInputGroup input {
+  flex: 1;
+}
+
+@media (max-width: 800px) {
+  .watchPartyLayout {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .sidebar {
+    min-height: 420px;
+  }
+
+  .roomHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .joinGroup,
+  .videoUrlForm {
+    flex-direction: column;
+  }
+
+  .playerWrapper,
+  .playerEmptyState {
+    min-height: 240px;
+  }
 }

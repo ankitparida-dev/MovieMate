@@ -119,6 +119,17 @@
   overflow: hidden;
 }
 
+.detailsButton {
+  margin-top: 12px;
+  padding: 9px 12px;
+  color: #0f172a;
+  background: #38bdf8;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
 .loadingContainer {
   display: flex;
   flex-direction: column;

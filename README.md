@@ -42,6 +42,11 @@ MovieMate is a modern **full-stack movie & TV show discovery platform** built wi
 ### 💬 Real-Time Engagement
 - **💬 Live Comments** – Real-time comments powered by Socket.io
 - **🔔 Real-Time Notifications** – Live notifications for user activities
+- **🍿 Private Watch Parties** – Invite-code rooms with synchronized playback, live participants, and chat
+
+### 🧠 Movie Intelligence
+- **Natural-Language Movie Search** – TMDB results ranked with synonym-expanded concept vectors and cosine similarity
+- **Taste-Based Recommendations** – Combines genres from your history, favorites, and watchlist with movie ratings and popularity, and explains each pick
 
 ### 📊 Analytics & Insights
 - **📊 Analytics Dashboard** – Visual graphs and insights based on watch activity

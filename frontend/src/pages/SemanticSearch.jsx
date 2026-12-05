@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { useSemanticSearch } from '../hooks/useSemanticSearch';
 import styles from './SemanticSearch.module.css';
 
-const SemanticSearch = () => {
-  const { results, isSearching, handleSearch } = useSemanticSearch();
+const SemanticSearch = ({ onOpen }) => {
+  const { results, isSearching, error, handleSearch } = useSemanticSearch();
   const [inputValue, setInputValue] = useState('');
 
   const onSearchSubmit = (e) => {
@@ -35,9 +35,11 @@ const SemanticSearch = () => {
       {isSearching && (
         <div className={styles.loadingContainer}>
           <div className={styles.loader}></div>
-          <p>Generating embeddings and searching vector database...</p>
+          <p>Searching movie stories, themes, and genres...</p>
         </div>
       )}
+
+      {error && <div className={styles.emptyState} role="alert">{error}</div>}
 
       {!isSearching && results.length > 0 && (
         <div className={styles.resultsGrid}>
@@ -47,16 +49,23 @@ const SemanticSearch = () => {
               <div className={styles.movieInfo}>
                 <h3 className={styles.movieTitle}>{movie.title}</h3>
                 <div className={styles.movieMeta}>
-                  {movie.year} • ⭐ {movie.rating}
+                  {movie.year} • ⭐ {Number(movie.vote_average || 0).toFixed(1)} • {movie.relevance}% relevance
                 </div>
                 <p className={styles.movieOverview}>{movie.overview}</p>
+                <button
+                  type="button"
+                  className={styles.detailsButton}
+                  onClick={() => onOpen?.({ ...movie, poster_path: movie.poster_path, media_type: 'movie' })}
+                >
+                  Movie details
+                </button>
               </div>
             </div>
           ))}
         </div>
       )}
 
-      {!isSearching && inputValue && results.length === 0 && (
+      {!isSearching && !error && inputValue && results.length === 0 && (
         <div className={styles.emptyState}>
           No semantic matches found. Try a different description.
         </div>

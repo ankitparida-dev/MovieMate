@@ -27,7 +27,9 @@ import RegPage from "./RegPage";
 import socket from "./socket";
 
 export default function App() {
-  const [page, setPage] = useState("home");
+  const [page, setPage] = useState(() =>
+    new URLSearchParams(window.location.search).has("watchParty") ? "watch-party" : "home"
+  );
   const [selected, setSelected] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -149,13 +151,13 @@ export default function App() {
       {page === "watch-party" && <WatchParty />}
       
       {/* 2. AI Semantic Movie Search */}
-      {page === "ai-search" && <SemanticSearch />}
+      {page === "ai-search" && <SemanticSearch onOpen={openAboutPage} />}
       
       {/* 3. Backend Monitoring Dashboard */}
       {page === "monitoring" && <MonitoringDashboard />}
 
       {/* 4. Smart Movie Intelligence Engine */}
-      {page === "recommendations" && <Recommendations />}
+      {page === "recommendations" && <Recommendations onOpen={openAboutPage} />}
       
       {/* ========================================== */}
 

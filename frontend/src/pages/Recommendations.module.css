@@ -132,6 +132,28 @@
   animation: pulse 1.5s infinite ease-in-out;
 }
 
+.emptyState {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 20px;
+  color: #cbd5e1;
+  text-align: center;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.detailsButton {
+  margin-top: 14px;
+  padding: 10px 12px;
+  color: #0f172a;
+  background: #38bdf8;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
 @keyframes pulse {
   0% { opacity: 1; }
   50% { opacity: 0.5; }
