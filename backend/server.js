@@ -64,6 +64,8 @@ const adminRoutes = require('./routes/adminRoutes');
 const movieListRoutes = require('./routes/movieListRoutes');
 // ❌ REMOVED: const followRoutes = require("./routes/followRoutes");
 const reportRoutes = require("./routes/reportRoutes");
+const intelligenceRoutes = require('./routes/intelligenceRoutes');
+const registerWatchParty = require('./socket/watchParty');
 
 // ❌ REMOVED: EJS view engine
 // app.set('view engine', 'ejs');
@@ -106,6 +108,7 @@ app.use('/static', express.static(path.join(__dirname, 'public')));
 let activeConnections = 0;
 
 io.on("connection", (socket) => {
+    registerWatchParty(io, socket);
     activeConnections++;
     io.emit('onlineUsers', activeConnections);
     const timestamp = new Date().toLocaleTimeString();
@@ -146,6 +149,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/library', libraryRoutes);
 app.use('/api/tmdb', tmdbRoutes);
+app.use('/api/intelligence', intelligenceRoutes);
 app.use('/api/lists', movieListRoutes);
 // ❌ REMOVED: app.use("/api/follow", followRoutes);
 app.use("/api/reviews", reviewRoutes);
@@ -184,7 +188,8 @@ app.get('/', (req, res) => {
             comments: '/api/comments',
             reports: '/api/reports',
             reviews: '/api/reviews',
-            lists: '/api/lists'
+            lists: '/api/lists',
+            intelligence: '/api/intelligence'
         }
     });
 });

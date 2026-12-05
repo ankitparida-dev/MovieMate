@@ -1,74 +1,107 @@
-import { useEffect, useState, useRef } from 'react';
-import socket from '../socket'; // ✅ Import the shared socket, do NOT use io() here
+import { useCallback, useEffect, useRef, useState } from 'react';
+import socket from '../socket';
 
 export const useWatchParty = () => {
   const [roomCode, setRoomCode] = useState(null);
   const [users, setUsers] = useState([]);
   const [messages, setMessages] = useState([]);
-  const isRemoteAction = useRef(false); 
+  const [videoState, setVideoState] = useState(null);
+  const [error, setError] = useState('');
+  const isRemoteAction = useRef(false);
+  const roomCodeRef = useRef(null);
 
   useEffect(() => {
-    // Ensure socket is connected when the hook mounts
-    if (!socket.connected) {
-      socket.connect();
-    }
+    if (!socket.connected) socket.connect();
 
-    socket.on('receive-message', (msg) => {
-      setMessages((prev) => [...prev, msg]);
-    });
-
-    socket.on('user-joined', ({ users }) => setUsers(users));
-    socket.on('user-left', ({ users }) => setUsers(users));
-    
-    socket.on('room-closed', () => {
-      alert("The host has closed the room.");
+    const handleMessage = (message) => setMessages((previous) => [...previous, message]);
+    const handleUsersChanged = ({ users: nextUsers }) => setUsers(nextUsers);
+    const handleVideoSynced = (nextVideoState) => setVideoState(nextVideoState);
+    const handleRoomClosed = () => {
+      roomCodeRef.current = null;
       setRoomCode(null);
       setUsers([]);
       setMessages([]);
-    });
+      setVideoState(null);
+      setError('The room has closed because everyone left.');
+    };
+
+    socket.on('receive-message', handleMessage);
+    socket.on('user-joined', handleUsersChanged);
+    socket.on('user-left', handleUsersChanged);
+    socket.on('video-synced', handleVideoSynced);
+    socket.on('room-closed', handleRoomClosed);
 
     return () => {
-      socket.off('receive-message');
-      socket.off('user-joined');
-      socket.off('user-left');
-      socket.off('room-closed');
+      socket.off('receive-message', handleMessage);
+      socket.off('user-joined', handleUsersChanged);
+      socket.off('user-left', handleUsersChanged);
+      socket.off('video-synced', handleVideoSynced);
+      socket.off('room-closed', handleRoomClosed);
+      if (roomCodeRef.current) socket.emit('leave-room');
     };
   }, []);
 
-  const createRoom = (hostName) => {
-    const code = Math.random().toString(36).substring(2, 7).toUpperCase();
-    socket.emit('create-room', { roomCode: code, hostName }, (res) => {
-      if (res.success) setRoomCode(code);
-    });
-  };
+  const applyRoom = useCallback((response) => {
+    if (!response?.success) {
+      setError(response?.message || 'Could not join the watch party.');
+      return false;
+    }
 
-  const joinRoom = (code, userName) => {
-    socket.emit('join-room', { roomCode: code, userName }, (res) => {
-      if (res.success) {
-        setRoomCode(code);
-        setUsers(res.users);
-        return res.videoState; 
-      } else {
-        alert(res.message);
-        return null;
-      }
-    });
-  };
+    setError('');
+    roomCodeRef.current = response.roomCode;
+    setRoomCode(response.roomCode);
+    setUsers(response.users || []);
+    setVideoState(response.videoState || null);
+    setMessages([]);
+    return true;
+  }, []);
 
-  const syncVideo = (action, currentTime) => {
+  const createRoom = useCallback((hostName, videoUrl) => {
+    setError('');
+    socket.emit('create-room', { hostName, videoUrl }, applyRoom);
+  }, [applyRoom]);
+
+  const joinRoom = useCallback((code, userName) => {
+    setError('');
+    socket.emit('join-room', { roomCode: code, userName }, applyRoom);
+  }, [applyRoom]);
+
+  const syncVideo = useCallback((action, currentTime = 0, videoUrl) => {
     if (!isRemoteAction.current && roomCode) {
-      socket.emit('sync-video', { roomCode, action, currentTime });
+      socket.emit('sync-video', { roomCode, action, currentTime, videoUrl });
+      if (action === 'change-video') {
+        setVideoState({ videoUrl, action, currentTime: 0, updatedAt: Date.now() });
+      }
     }
-  };
+  }, [roomCode]);
 
-  const sendMessage = (message, userName) => {
-    if (roomCode) {
-      socket.emit('send-message', { roomCode, message, userName });
+  const sendMessage = useCallback((message) => {
+    if (roomCode && message.trim()) {
+      socket.emit('send-message', { roomCode, message });
     }
-  };
+  }, [roomCode]);
 
-  return { 
-    roomCode, users, messages, createRoom, joinRoom, syncVideo, sendMessage, 
-    isRemoteAction, socket 
+  const leaveRoom = useCallback(() => {
+    if (roomCode) socket.emit('leave-room');
+    roomCodeRef.current = null;
+    setRoomCode(null);
+    setUsers([]);
+    setMessages([]);
+    setVideoState(null);
+    setError('');
+  }, [roomCode]);
+
+  return {
+    roomCode,
+    users,
+    messages,
+    videoState,
+    error,
+    createRoom,
+    joinRoom,
+    syncVideo,
+    sendMessage,
+    leaveRoom,
+    isRemoteAction
   };
 };
