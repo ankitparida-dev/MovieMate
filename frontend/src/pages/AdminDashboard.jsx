@@ -1,16 +1,40 @@
 // frontend/src/pages/AdminDashboard.jsx
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import { API_BASE_URL as API_ROOT } from "../api/baseUrl";
 import styles from "./AdminDashboard.module.css";
 
-// ✅ API URL based on environment
-const isProduction = typeof window !== 'undefined' && 
-  window.location.hostname !== 'localhost' && 
-  window.location.hostname !== '127.0.0.1';
+const API_BASE_URL = `${API_ROOT}/admin`;
+const getHeaders = () => {
+  const token = localStorage.getItem("token");
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`
+  };
+};
 
-const API_BASE_URL = isProduction 
-  ? "https://moviemate-l4ts.onrender.com/api/admin" 
-  : "http://localhost:5000/api/admin";
+const getRecentActivity = (lists, comments) => {
+  const activities = [];
+  lists.forEach(list => {
+    activities.push({
+      type: "list",
+      userName: list.userName || "User",
+      action: `created the list "${list.title}"`,
+      time: list.createdAt
+    });
+  });
+  comments.forEach(comment => {
+    activities.push({
+      type: "comment",
+      userName: comment.username || "User",
+      action: `commented on "${comment.movieTitle}"`,
+      time: comment.createdAt
+    });
+  });
+  return activities
+    .sort((a, b) => new Date(b.time) - new Date(a.time))
+    .slice(0, 10);
+};
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("overview");
@@ -26,19 +50,7 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    loadData();
-  }, []);
-
-  const getHeaders = () => {
-    const token = localStorage.getItem("token");
-    return {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`
-    };
-  };
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -81,30 +93,11 @@ const AdminDashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const getRecentActivity = (lists, comments) => {
-    const activities = [];
-    lists.forEach(list => {
-      activities.push({
-        type: "list",
-        userName: list.userName || "User",
-        action: `created the list "${list.title}"`,
-        time: list.createdAt
-      });
-    });
-    comments.forEach(comment => {
-      activities.push({
-        type: "comment",
-        userName: comment.username || "User",
-        action: `commented on "${comment.movieTitle}"`,
-        time: comment.createdAt
-      });
-    });
-    return activities
-      .sort((a, b) => new Date(b.time) - new Date(a.time))
-      .slice(0, 10);
-  };
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
 
   // ✅ Delete List
   const deleteList = async (listId) => {

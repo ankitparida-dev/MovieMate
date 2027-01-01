@@ -1,46 +1,36 @@
 import { useState, useEffect } from "react";
 import {
-  getHistory,
-  getLibraryItem,
-  updateLibraryItem
+  getUserNotes,
+  saveNote as saveNoteRequest,
+  deleteNote as deleteNoteRequest
 } from "../api/api";
 
 export const useMovieNotes = () => {
   const [notes, setNotes] = useState([]);
 
-  // Load all history items with notes/ratings
-  useEffect(() => {
-    loadNotes();
-  }, []);
-
   const loadNotes = async () => {
     try {
-      const history = await getHistory();
-
-      const formatted = history.map(item => ({
-        mediaId: item.movieId,
-        mediaType: item.media_type,
-        title: item.title,
-        poster_path: item.poster_path,
-        rating: item.rating || null,
-        note: item.notes || "",
-        isFavorite: item.category === "favorites",
-        updatedAt: item.updatedAt,
-        libraryId: item._id
-      }));
-      console.log("RAW HISTORY:", history);
-console.log("FORMATTED NOTES:", formatted);
-
-      setNotes(formatted);
-
+      const userNotes = await getUserNotes();
+      setNotes(Array.isArray(userNotes) ? userNotes : []);
     } catch (err) {
       console.error("Error loading notes:", err);
     }
   };
 
+  useEffect(() => {
+    let active = true;
+    getUserNotes()
+      .then((userNotes) => {
+        if (active) setNotes(Array.isArray(userNotes) ? userNotes : []);
+      })
+      .catch((err) => console.error("Error loading notes:", err));
+
+    return () => { active = false; };
+  }, []);
+
   const getNote = (mediaId, mediaType = "movie") => {
     return notes.find(
-      n => n.mediaId === mediaId && n.mediaType === mediaType
+      n => Number(n.mediaId) === Number(mediaId) && n.mediaType === mediaType
     );
   };
 
@@ -54,70 +44,35 @@ console.log("FORMATTED NOTES:", formatted);
     isFavorite = false
   ) => {
     try {
-      const existing = await getLibraryItem(mediaId, "history");
-
-      if (!existing) {
-        console.error("No history item exists yet");
-        return;
-      }
-
-      const updated = await updateLibraryItem(existing._id, {
+      const response = await saveNoteRequest({
+        mediaId,
+        mediaType,
+        title,
+        poster_path,
         rating: rating || 0,
-        notes: noteText || "",
-        watched: true
+        note: noteText || "",
+        isFavorite
       });
-
       await loadNotes();
-
-      return updated;
+      return response;
 
     } catch (err) {
       console.error("Save note error:", err);
+      throw err;
     }
   };
 
- const deleteNote = async (
-  mediaId,
-  mediaType
-) => {
-
-  try {
-
-    const existing =
-      await getLibraryItem(
-        mediaId,
-        "history"
-      );
-
-    if (!existing) return;
-
-    await updateLibraryItem(
-      existing._id,
-      {
-        rating: 0,
-        notes: ""
-      }
-    );
-
-    // Remove from frontend state immediately
-    setNotes(prev =>
-      prev.filter(
-        n =>
-          !(
-            n.mediaId === mediaId &&
-            n.mediaType === mediaType
-          )
-      )
-    );
-
-  } catch (err) {
-
-    console.error(
-      "Delete note error:",
-      err
-    );
-  }
-};
+  const deleteNote = async (mediaId, mediaType = "movie") => {
+    try {
+      await deleteNoteRequest(mediaId, mediaType);
+      setNotes((previous) => previous.filter(
+        (note) => !(Number(note.mediaId) === Number(mediaId) && note.mediaType === mediaType)
+      ));
+    } catch (err) {
+      console.error("Delete note error:", err);
+      throw err;
+    }
+  };
   const getFavorites = () => {
     return notes.filter(n => n.isFavorite);
   };

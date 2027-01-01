@@ -52,7 +52,7 @@ export const useWatchParty = () => {
     setRoomCode(response.roomCode);
     setUsers(response.users || []);
     setVideoState(response.videoState || null);
-    setMessages([]);
+    setMessages(Array.isArray(response.messages) ? response.messages : []);
     return true;
   }, []);
 

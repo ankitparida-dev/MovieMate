@@ -191,8 +191,9 @@
 //   };
 // };
 import { useState } from "react";
+import { API_BASE_URL } from "../api/baseUrl";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = API_BASE_URL;
 
 export const useReviews = () => {
   const [reviews, setReviews] = useState([]);

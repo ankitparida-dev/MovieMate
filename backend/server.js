@@ -16,6 +16,8 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
     'http://localhost:5173',
     'http://localhost:5174',
+    'http://127.0.0.1:5173',
+    'http://127.0.0.1:5174',
     'http://localhost:5000',
     'https://movie-mate-l894v3hnv-ankit-paridas-projects.vercel.app',
     'https://moviemate-l4ts.onrender.com'
@@ -74,6 +76,7 @@ const reportRoutes = require("./routes/reportRoutes");
 const intelligenceRoutes = require('./routes/intelligenceRoutes');
 const monitoringRoutes = require('./routes/monitoringRoutes');
 const watchPartyRoutes = require('./routes/watchPartyRoutes');
+const noteRoutes = require('./routes/noteRoutes');
 const registerWatchParty = require('./socket/watchParty');
 
 // ❌ REMOVED: EJS view engine
@@ -161,6 +164,7 @@ app.use('/api/watch-party', watchPartyRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/auth', authRateLimiter, authRoutes);
 app.use('/api/library', libraryRoutes);
+app.use('/api/notes', noteRoutes);
 app.use('/api/tmdb', tmdbRateLimiter, tmdbRoutes);
 app.use('/api/intelligence', intelligenceRateLimiter, intelligenceRoutes);
 app.use('/api/lists', movieListRoutes);

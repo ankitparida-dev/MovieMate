@@ -1,14 +1,8 @@
 import { API_TOKEN } from "../apiToken";
+import { API_BASE_URL } from "./baseUrl";
 
 const BASE = "https://api.themoviedb.org/3";
-const isProduction = typeof window !== "undefined" &&
-  window.location.hostname !== "localhost" &&
-  window.location.hostname !== "127.0.0.1";
-const BACKEND_TMDB_BASE = isProduction
-  ? "https://moviemate-l4ts.onrender.com/api/tmdb"
-  : (import.meta.env.VITE_API_URL
-    ? `${import.meta.env.VITE_API_URL.replace(/\/$/, "")}/tmdb`
-    : "http://localhost:5000/api/tmdb");
+const BACKEND_TMDB_BASE = `${API_BASE_URL}/tmdb`;
 
 export async function request(path, params = {}) {
   const cleanPath = path.startsWith("/") ? path : `/${path}`;

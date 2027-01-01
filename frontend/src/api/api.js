@@ -1,20 +1,7 @@
 // frontend/src/api/api.js
 
 import toast from 'react-hot-toast';
-
-const rawApiUrl = import.meta.env.VITE_API_URL;
-const rawSocketUrl = import.meta.env.VITE_SOCKET_URL;
-const DEFAULT_API_URL = "http://localhost:5000/api";
-
-// ✅ Check if the browser is running online vs locally
-const isProduction = typeof window !== 'undefined' && 
-  window.location.hostname !== 'localhost' && 
-  window.location.hostname !== '127.0.0.1';
-
-// ✅ Force the live Render URL if in production
-const BASE_URL = isProduction 
-  ? "https://moviemate-l4ts.onrender.com/api" 
-  : (rawApiUrl || (rawSocketUrl ? `${rawSocketUrl.replace(/\/$/, '')}/api` : DEFAULT_API_URL));
+import { API_BASE_URL } from './baseUrl';
 
 const getToken = () => localStorage.getItem("token");
 
@@ -53,7 +40,7 @@ async function request(endpoint, { method = "GET", body, timeout = 15000 } = {})
   }, timeout);
 
   try {
-    const res = await fetch(`${BASE_URL}/${endpoint}`, options);
+    const res = await fetch(`${API_BASE_URL}/${endpoint}`, options);
     clearTimeout(timeoutId);
 
     if (!res.ok) {
@@ -235,9 +222,10 @@ export const getLibraryStatus = async (movieId) => {
 // ✅ NOTES FUNCTIONS
 // ============================================================
 
-export const getNotes = async (movieId) => {
+export const getNotes = async (movieId, mediaType = 'movie') => {
+  if (!getToken()) return [];
   try {
-    const response = await getData(`notes/movie/${movieId}`);
+    const response = await getData(`notes/movie/${movieId}?mediaType=${encodeURIComponent(mediaType)}`);
     return response;
   } catch (error) {
     console.error('Error fetching notes:', error);
@@ -245,8 +233,19 @@ export const getNotes = async (movieId) => {
   }
 };
 
-export const saveNote = async (data) => {
+export const saveNote = async (
+  mediaId,
+  mediaType,
+  title,
+  poster_path,
+  rating,
+  note,
+  isFavorite = false
+) => {
   try {
+    const data = typeof mediaId === 'object'
+      ? mediaId
+      : { mediaId, mediaType, title, poster_path, rating, note, isFavorite };
     const response = await postData('notes', data);
     return response;
   } catch (error) {
@@ -255,9 +254,9 @@ export const saveNote = async (data) => {
   }
 };
 
-export const deleteNote = async (noteId) => {
+export const deleteNote = async (mediaId, mediaType = 'movie') => {
   try {
-    const response = await request(`notes/${noteId}`, { method: "DELETE" });
+    const response = await request(`notes/${mediaType}/${mediaId}`, { method: "DELETE" });
     return response;
   } catch (error) {
     console.error('Error deleting note:', error);
@@ -266,6 +265,7 @@ export const deleteNote = async (noteId) => {
 };
 
 export const getUserNotes = async () => {
+  if (!getToken()) return [];
   try {
     const response = await getData('notes/user');
     return response;

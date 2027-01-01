@@ -39,4 +39,6 @@ const noteSchema = new mongoose.Schema({
     timestamps: true
 });
 
+noteSchema.index({ userId: 1, mediaId: 1, mediaType: 1 }, { unique: true });
+
 module.exports = mongoose.model('Note', noteSchema);

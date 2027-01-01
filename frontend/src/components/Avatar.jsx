@@ -1,27 +1,17 @@
 // frontend/src/components/Avatar.jsx
 
 import React, { useState, useEffect, useRef } from 'react';
+import { API_BASE_URL } from '../api/baseUrl';
 // ❌ REMOVED: import CartoonAvatar from './CartoonAvatar';
 import styles from './Avatar.module.css';
 
 const Avatar = ({ name, size = 'medium', onAvatarChange }) => {
-  const [avatarType, setAvatarType] = useState('initials');
-  const [photoAvatar, setPhotoAvatar] = useState(null);
+  const [avatarType, setAvatarType] = useState(() => localStorage.getItem('avatar_type') || 'initials');
+  const [photoAvatar, setPhotoAvatar] = useState(() => localStorage.getItem('user_avatar'));
   // ❌ REMOVED: const [cartoonAvatar, setCartoonAvatar] = useState(null);
   // ❌ REMOVED: const [showCartoonEditor, setShowCartoonEditor] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
-  const fileInputRef = useRef(null);
   const menuRef = useRef(null);
-
-  useEffect(() => {
-    const savedPhoto = localStorage.getItem('user_avatar');
-    // ❌ REMOVED: const savedCartoon = localStorage.getItem('cartoon_avatar_svg');
-    const savedType = localStorage.getItem('avatar_type');
-    
-    if (savedPhoto) setPhotoAvatar(savedPhoto);
-    // ❌ REMOVED: if (savedCartoon) setCartoonAvatar(savedCartoon);
-    if (savedType) setAvatarType(savedType);
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -63,17 +53,7 @@ const Avatar = ({ name, size = 'medium', onAvatarChange }) => {
       formData.append('image', file);
       formData.append('userId', user.id);
 
-      // ✅ Check if the browser is running live on Vercel vs locally
-      const isProduction = typeof window !== 'undefined' && 
-        window.location.hostname !== 'localhost' && 
-        window.location.hostname !== '127.0.0.1';
-
-      // ✅ Force production endpoint if live, otherwise fallback to local dev string
-      const apiBaseUrl = isProduction 
-        ? "https://moviemate-l4ts.onrender.com/api" 
-        : (import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace(/\/$/, '') : 'http://localhost:5000/api');
-
-      const response = await fetch(`${apiBaseUrl}/auth/upload-profile`, {
+      const response = await fetch(`${API_BASE_URL}/auth/upload-profile`, {
         method: 'POST',
         body: formData
       });

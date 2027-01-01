@@ -10,28 +10,19 @@ import socket from '../socket';
 export default function Navbar({ setPage, page, onSearch }) {
   
   const [query, setQuery] = useState("");
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [userName, setUserName] = useState("");
-  const [onlineUsers, setOnlineUsers] = useState(0);
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  useEffect(() => {
-    const user = localStorage.getItem("user"); 
-    setIsLoggedIn(!!user);
-    if (user) {
-      try {
-        const userData = JSON.parse(user);
-        setUserName(userData.name || userData.email || 'User');
-        setIsAdmin(userData.isAdmin === true);
-        
-        console.log('🔴 NAVBAR - userData:', userData);
-        console.log('🔴 NAVBAR - isAdmin:', userData.isAdmin);
-        
-      } catch {
-        setUserName('User');
-      }
+  const storedUser = localStorage.getItem("user");
+  let userData = {};
+  if (storedUser) {
+    try {
+      userData = JSON.parse(storedUser);
+    } catch {
+      userData = {};
     }
-  }, [page]);
+  }
+  const isLoggedIn = !!storedUser;
+  const userName = userData.name || userData.email || 'User';
+  const isAdmin = userData.isAdmin === true;
+  const [onlineUsers, setOnlineUsers] = useState(0);
 
   // Socket.io listeners
   useEffect(() => {
@@ -72,7 +63,6 @@ export default function Navbar({ setPage, page, onSearch }) {
     localStorage.removeItem("user");
     localStorage.removeItem("avatar_type");
     localStorage.removeItem("cartoon_avatar_svg");
-    setIsLoggedIn(false);
     goHome();
   };
 
@@ -103,6 +93,16 @@ export default function Navbar({ setPage, page, onSearch }) {
           <li className={styles.navItem}>
             <button className={getLinkClass("tvshows")} onClick={() => { onSearch(""); setPage("tvshows"); }}>TV Shows</button>
           </li>
+          <li className={styles.navItem}>
+            <button className={getLinkClass("ai-search")} onClick={() => { onSearch(""); setPage("ai-search"); }}>
+              AI Search
+            </button>
+          </li>
+          <li className={styles.navItem}>
+            <button className={getLinkClass("watch-party")} onClick={() => { onSearch(""); setPage("watch-party"); }}>
+              Watch Party
+            </button>
+          </li>
           
           {isLoggedIn && (
             <>
@@ -121,17 +121,6 @@ export default function Navbar({ setPage, page, onSearch }) {
                   ⭐ For You
                 </button>
               </li>
-              <li className={styles.navItem}>
-                <button className={getLinkClass("ai-search")} onClick={() => { onSearch(""); setPage("ai-search"); }}>
-                  AI Search
-                </button>
-              </li>
-              <li className={styles.navItem}>
-                <button className={getLinkClass("watch-party")} onClick={() => { onSearch(""); setPage("watch-party"); }}>
-                  Watch Party
-                </button>
-              </li>
-              
               <li className={styles.navItem}>
                 <button className={getLinkClass("profile")} onClick={() => { onSearch(""); setPage("profile"); }}>Profile</button>
               </li>
