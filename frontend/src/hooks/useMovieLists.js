@@ -1,39 +1,37 @@
-import { useState, useEffect } from 'react';
-
-const STORAGE_KEY = 'moviemate_lists';
-
-// ✅ Dynamic Production Detection
-const isProduction = typeof window !== 'undefined' && 
-  window.location.hostname !== 'localhost' && 
-  window.location.hostname !== '127.0.0.1';
-
-// ✅ Automatically sets the Render production domain vs local fallback string
-const API_BASE_URL = isProduction 
-  ? "https://moviemate-l4ts.onrender.com/api" 
-  : "http://localhost:5000/api";
+import { useState, useEffect, useCallback } from 'react';
+import { API_BASE_URL } from '../api/baseUrl';
 
 export const useMovieLists = () => {
   const [lists, setLists] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchLists();
+  const fetchLists = useCallback(async () => {
+    const response = await fetch(`${API_BASE_URL}/lists`);
+    if (!response.ok) throw new Error('Could not load movie lists.');
+    return response.json();
   }, []);
 
-  const fetchLists = async () => {
+  useEffect(() => {
+    let active = true;
+    fetchLists()
+      .then((data) => {
+        if (active) setLists(Array.isArray(data) ? data : []);
+      })
+      .catch((error) => console.error(error))
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => { active = false; };
+  }, [fetchLists]);
+
+  const refreshLists = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/lists`);
-      const data = await response.json();
-      setLists(data);
+      const data = await fetchLists();
+      setLists(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error(error);
     }
-    setLoading(false);
-  };
-
-  const saveLists = (newLists) => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(newLists));
-    setLists(newLists);
   };
 
   const createList = async (title, description, isPublic = true) => {
@@ -67,7 +65,7 @@ export const useMovieLists = () => {
       body: JSON.stringify(movie)
     });
 
-    fetchLists();
+    refreshLists();
   };
 
   const removeFromList = async (listId, mediaId) => {
@@ -79,7 +77,7 @@ export const useMovieLists = () => {
       }
     });
 
-    fetchLists();
+    refreshLists();
   };
 
   const deleteList = async (listId) => {
@@ -91,7 +89,7 @@ export const useMovieLists = () => {
       }
     });
 
-    fetchLists();
+    refreshLists();
   };
 
   const likeList = async (listId) => {
@@ -103,7 +101,7 @@ export const useMovieLists = () => {
       }
     });
 
-    fetchLists();
+    refreshLists();
   };
 
   const getPublicLists = () => {
