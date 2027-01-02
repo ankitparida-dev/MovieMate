@@ -1126,3 +1126,26 @@ Validation Error Count: 1
 [2026-08-18T05:51:01.714Z] GET /api/notes/user - ERROR: Cannot GET /api/notes/user
 [2026-08-18T05:51:21.398Z] GET /api/notes/user - ERROR: Cannot GET /api/notes/user
 [2026-08-18T05:51:21.402Z] GET /api/notes/user - ERROR: Cannot GET /api/notes/user
+[2027-01-02T12:04:55.050Z] GET /api/tmdb/movie/upcoming - ERROR: fetch failed
+[2027-01-02T12:04:55.522Z] GET /api/tmdb/movie/upcoming - ERROR: fetch failed
+[2027-01-02T12:04:55.629Z] GET /api/tmdb/movie/423108 - ERROR: fetch failed
+[2027-01-02T12:04:55.631Z] GET /api/tmdb/movie/1582770 - ERROR: fetch failed
+[2027-01-02T12:04:55.989Z] GET /api/tmdb/movie/271110 - ERROR: fetch failed
+[2027-01-02T12:04:56.402Z] GET /api/tmdb/movie/271110 - ERROR: fetch failed
+[2027-01-02T12:05:28.334Z] GET /api/tmdb/movie/299534?append_to_response=videos - ERROR: fetch failed
+[2027-01-02T12:05:28.757Z] GET /api/tmdb/movie/299534?append_to_response=videos - ERROR: fetch failed
+[2027-01-02T12:05:29.433Z] GET /api/tmdb/movie/423108?append_to_response=videos - ERROR: fetch failed
+[2027-01-02T12:05:32.135Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: TMDB Error: 404
+[2027-01-02T12:05:32.333Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: TMDB Error: 404
+[2027-01-02T12:05:55.388Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: TMDB Error: 404
+[2027-01-02T12:05:55.586Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: TMDB Error: 404
+[2027-01-02T12:06:16.152Z] GET /api/tmdb/movie/299534?append_to_response=videos - ERROR: fetch failed
+[2027-01-02T12:06:16.839Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: fetch failed
+[2027-01-02T12:06:17.158Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: TMDB Error: 404
+[2027-01-02T12:25:13.870Z] GET /api/tmdb/movie/upcoming - ERROR: fetch failed
+[2027-01-02T12:25:53.405Z] GET /api/tmdb/movie/271110 - ERROR: fetch failed
+[2027-01-02T12:26:00.253Z] GET /api/tmdb/discover/movie?sort_by=release_date.desc - ERROR: fetch failed
+[2027-01-02T12:26:17.732Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: TMDB Error: 404
+[2027-01-02T12:26:17.929Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: TMDB Error: 404
+[2027-01-02T12:28:29.245Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: fetch failed
+[2027-01-02T12:28:29.942Z] GET /api/tmdb/movie/1646447?append_to_response=videos - ERROR: TMDB Error: 404

@@ -11,17 +11,7 @@ import {
 } from '../api/api';
 import toast from 'react-hot-toast';
 
-// The texts for typing animation
-const TEXTS_TO_TYPE = [
-  "Cinematic Experience",
-  "Movie Discovery",
-  "TV Show Paradise",
-  "Entertainment Hub",
-  "Personalized Picks"
-];
-
 export default function HeroBanner({ onExploreClick, setPage }) {
-  const [typedText, setTypedText] = useState('');
   const [movies, setMovies] = useState([]);
   const [currentMovieIndex, setCurrentMovieIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -34,10 +24,6 @@ export default function HeroBanner({ onExploreClick, setPage }) {
   const [favoriteIds, setFavoriteIds] = useState(new Set());
   const [isUpdating, setIsUpdating] = useState(false);
 
-  const textIndex = useRef(0);
-  const charIndex = useRef(0);
-  const isDeleting = useRef(false);
-  const typingSpeed = useRef(100);
   const carouselIntervalRef = useRef(null);
 
   // ✅ Fetch trending movies from TMDB
@@ -159,37 +145,6 @@ export default function HeroBanner({ onExploreClick, setPage }) {
       return null;
     }
   };
-
-  // ✅ Typing animation
-  useEffect(() => {
-    const type = () => {
-      const currentText = TEXTS_TO_TYPE[textIndex.current];
-
-      if (isDeleting.current) {
-        setTypedText(currentText.substring(0, charIndex.current - 1));
-        charIndex.current--;
-        typingSpeed.current = 50;
-      } else {
-        setTypedText(currentText.substring(0, charIndex.current + 1));
-        charIndex.current++;
-        typingSpeed.current = 100;
-      }
-
-      if (!isDeleting.current && charIndex.current === currentText.length) {
-        typingSpeed.current = 2000;
-        isDeleting.current = true;
-      } else if (isDeleting.current && charIndex.current === 0) {
-        isDeleting.current = false;
-        textIndex.current = (textIndex.current + 1) % TEXTS_TO_TYPE.length;
-        typingSpeed.current = 500;
-      }
-
-      setTimeout(type, typingSpeed.current);
-    };
-
-    const timeoutId = setTimeout(type, 500);
-    return () => clearTimeout(timeoutId);
-  }, []);
 
   // ✅ Carousel auto-play
   useEffect(() => {
@@ -331,28 +286,6 @@ export default function HeroBanner({ onExploreClick, setPage }) {
     }
   };
 
-  // ✅ Handle "Learn More" - FIXED with multiple fallbacks
-  const handleLearnMore = () => {
-    console.log('📖 Learn More clicked');
-    
-    try {
-      // ✅ Method 1: Success toast (most reliable)
-      toast.success('🎬 MovieMate helps you discover, rate, and review your favorite movies!', {
-        duration: 4000,
-        style: {
-          background: '#112240',
-          color: '#ffffff',
-          borderLeft: '4px solid #2ec4b6',
-          padding: '16px 24px',
-          borderRadius: '12px',
-        },
-      });
-    } catch (error) {
-      // ✅ Method 2: Fallback to alert if toast fails
-      alert('🎬 MovieMate helps you discover, rate, and review your favorite movies!');
-    }
-  };
-
   if (loading) {
     return (
       <section className={styles.heroSection} style={{ 
@@ -360,7 +293,7 @@ export default function HeroBanner({ onExploreClick, setPage }) {
         alignItems: 'center', 
         justifyContent: 'center',
         backgroundColor: '#0a0a0a',
-        minHeight: '100vh'
+        minHeight: '520px'
       }}>
         <div className={styles.loadingSpinner}>
           <div className={styles.spinner}></div>
@@ -377,7 +310,7 @@ export default function HeroBanner({ onExploreClick, setPage }) {
         alignItems: 'center', 
         justifyContent: 'center',
         backgroundColor: '#0a0a0a',
-        minHeight: '100vh',
+        minHeight: '520px',
         color: '#ffffff'
       }}>
         <p>No movies available. Please try again later.</p>
@@ -403,48 +336,22 @@ export default function HeroBanner({ onExploreClick, setPage }) {
         <div className={styles.gradientOverlay}></div>
       </div>
 
-      {/* Movie Cards Carousel in Background */}
-      <div className={styles.carouselContainer}>
-        {movies.map((movie, index) => (
-          <div
-            key={movie.id}
-            className={`${styles.movieCard} ${index === currentMovieIndex ? styles.active : ''}`}
-            style={{
-              transform: `translateX(${(index - currentMovieIndex) * 120}%) rotate(${(index - currentMovieIndex) * 5}deg)`,
-              opacity: Math.abs(index - currentMovieIndex) <= 2 ? 1 : 0,
-              zIndex: movies.length - Math.abs(index - currentMovieIndex)
-            }}
-          >
-            <img src={movie.poster} alt={movie.title} loading="lazy" />
-            <div className={styles.movieCardInfo}>
-              <h4>{movie.title}</h4>
-              <div className={styles.movieCardRating}>
-                <i className="fas fa-star"></i>
-                <span>{movie.rating?.toFixed(1) || 'N/A'}</span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
       <div className="container">
         <div className={styles.heroContent}>
           
           {/* LEFT TEXT */}
           <div className={styles.heroText}>
             <span className={styles.welcomeBadge}>
-              <i className="fas fa-fire"></i> TRENDING NOW
+              <i className="fas fa-sparkles"></i> YOUR NEXT GREAT WATCH
             </span>
             
             <h1 className={styles.heroTitle}>
-              Discover Your Next <br />
-              <span className={styles.gradientText}>Favourite Movie</span>
+              Find a story <br />
+              <span className={styles.gradientText}>worth staying in for.</span>
             </h1>
 
             <div className={styles.typingContainer}>
-              <span className={styles.typeLabel}>🎬</span>
-              <span className={styles.typeText}>{typedText}</span>
-              <span className={styles.cursor}>|</span>
+              Browse films and series, save your picks, and make your next movie night easy.
             </div>
 
             <div className={styles.heroActions}>
@@ -458,17 +365,15 @@ export default function HeroBanner({ onExploreClick, setPage }) {
 
               <button 
                 className={`${styles.heroBtn} ${styles.infoBtn}`}
-                onClick={handleLearnMore}
+                onClick={() => setPage?.('tvshows')}
               >
-                <i className="fas fa-info-circle"></i>
-                Learn More
+                Explore TV shows
               </button>
             </div>
 
             <div className={styles.trustBadges}>
-              <span><i className="fas fa-database"></i> Powered by TMDB</span>
-              <span><i className="fas fa-chart-line"></i> Real-time Updates</span>
-              <span><i className="fas fa-shield-alt"></i> Free Access</span>
+              <span><i className="fas fa-compass"></i> Discover something new</span>
+              <span><i className="fas fa-bookmark"></i> Keep your watchlist close</span>
             </div>
           </div>
 
@@ -476,23 +381,24 @@ export default function HeroBanner({ onExploreClick, setPage }) {
           <div className={styles.heroVisual}>
             <div className={styles.currentMovieCard}>
               {/* ✅ POSTER - Click to open trailer */}
-              <div 
+              <button
+                type="button"
                 className={styles.currentMoviePoster}
                 onClick={handleOpenTrailer}
-                style={{ cursor: 'pointer' }}
+                aria-label={`Watch the trailer for ${currentMovie.title}`}
               >
                 <img src={currentMovie.poster} alt={currentMovie.title} />
-                <div className={styles.currentMovieBadge}>
+                <span className={styles.currentMovieBadge}>
                   <span>#{currentMovieIndex + 1} Trending</span>
-                </div>
+                </span>
                 {/* ✅ PLAY OVERLAY - Shows on hover */}
-                <div className={styles.playOverlay}>
-                  <div className={styles.playIconContainer}>
+                <span className={styles.playOverlay}>
+                  <span className={styles.playIconContainer}>
                     <i className="fas fa-play"></i>
                     <span>Watch Trailer</span>
-                  </div>
-                </div>
-              </div>
+                  </span>
+                </span>
+              </button>
               <div className={styles.currentMovieInfo}>
                 <h3>{currentMovie.title}</h3>
                 <div className={styles.currentMovieMeta}>

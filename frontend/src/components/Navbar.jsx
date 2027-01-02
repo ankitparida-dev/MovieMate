@@ -10,6 +10,7 @@ import socket from '../socket';
 export default function Navbar({ setPage, page, onSearch }) {
   
   const [query, setQuery] = useState("");
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const storedUser = localStorage.getItem("user");
   let userData = {};
   if (storedUser) {
@@ -59,6 +60,12 @@ export default function Navbar({ setPage, page, onSearch }) {
     setPage("home");
   };
 
+  const navigateFromMore = (nextPage) => {
+    setIsMoreOpen(false);
+    onSearch("");
+    setPage(nextPage);
+  };
+
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("avatar_type");
@@ -71,8 +78,8 @@ export default function Navbar({ setPage, page, onSearch }) {
       <div className={styles.navbar}>
         {/* LEFT SECTION - Logo + Online Users */}
         <div className={styles.leftSection}>
-          <button className={styles.logo} onClick={goHome}>
-            <video src={logoVideo} autoPlay muted loop playsInline />
+          <button className={styles.logo} onClick={goHome} aria-label="MovieMate home">
+            <video src={logoVideo} autoPlay muted loop playsInline aria-hidden="true" />
           </button>
           {isLoggedIn && (
             <div className={styles.onlineBadge}>
@@ -83,6 +90,7 @@ export default function Navbar({ setPage, page, onSearch }) {
         </div>
 
         {/* MIDDLE NAV - Updated Navigation */}
+        <nav className={styles.navigation} aria-label="Main navigation">
         <ul className={styles.middleSection}>
           <li className={styles.navItem}>
             <button className={getLinkClass("home")} onClick={goHome}>Home</button>
@@ -98,53 +106,37 @@ export default function Navbar({ setPage, page, onSearch }) {
               AI Search
             </button>
           </li>
-          <li className={styles.navItem}>
-            <button className={getLinkClass("watch-party")} onClick={() => { onSearch(""); setPage("watch-party"); }}>
-              Watch Party
+          <li className={`${styles.navItem} ${styles.moreItem} ${isMoreOpen ? styles.moreOpen : ""}`}>
+            <button
+              className={`${styles.navLink} ${isMoreOpen || ["watch-party", "library", "analytics", "recommendations", "profile", "admin", "monitoring"].includes(page) ? styles.active : ""}`}
+              onClick={() => setIsMoreOpen((open) => !open)}
+              aria-expanded={isMoreOpen}
+              aria-haspopup="true"
+            >
+              More <i className={`fas fa-chevron-down ${styles.moreChevron}`} />
             </button>
+            {isMoreOpen && (
+              <div className={styles.moreMenu}>
+                <button className={getLinkClass("watch-party")} onClick={() => navigateFromMore("watch-party")}>Watch Party</button>
+                {isLoggedIn && (
+                  <>
+                    <button className={getLinkClass("library")} onClick={() => navigateFromMore("library")}>My Library</button>
+                    <button className={getLinkClass("recommendations")} onClick={() => navigateFromMore("recommendations")}>For You</button>
+                    <button className={getLinkClass("analytics")} onClick={() => navigateFromMore("analytics")}>Analytics</button>
+                    <button className={getLinkClass("profile")} onClick={() => navigateFromMore("profile")}>Profile</button>
+                    {isAdmin && (
+                      <>
+                        <button className={getLinkClass("admin")} onClick={() => navigateFromMore("admin")}>Admin dashboard</button>
+                        <button className={getLinkClass("monitoring")} onClick={() => navigateFromMore("monitoring")}>Monitoring</button>
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
           </li>
-          
-          {isLoggedIn && (
-            <>
-              <li className={styles.navItem}>
-                <button className={getLinkClass("library")} onClick={() => { onSearch(""); setPage("library"); }}>
-                  Library
-                </button>
-              </li>
-              <li className={styles.navItem}>
-                <button className={getLinkClass("analytics")} onClick={() => { onSearch(""); setPage("analytics"); }}>Analytics</button>
-              </li>
-              
-              {/* ✅ NEW ADVANCED LINKS */}
-              <li className={styles.navItem}>
-                <button className={getLinkClass("recommendations")} onClick={() => { onSearch(""); setPage("recommendations"); }}>
-                  ⭐ For You
-                </button>
-              </li>
-              <li className={styles.navItem}>
-                <button className={getLinkClass("profile")} onClick={() => { onSearch(""); setPage("profile"); }}>Profile</button>
-              </li>
-              {/* ✅ ADMIN LINK - Orange color */}
-              {isAdmin && (
-                <li className={styles.navItem}>
-                  <button 
-                    className={`${getLinkClass("admin")} ${styles.adminLink}`} 
-                    onClick={() => { onSearch(""); setPage("admin"); }}
-                  >
-                    Admin
-                  </button>
-                </li>
-              )}
-              {isAdmin && (
-                <li className={styles.navItem}>
-                  <button className={getLinkClass("monitoring")} onClick={() => { onSearch(""); setPage("monitoring"); }}>
-                    Monitoring
-                  </button>
-                </li>
-              )}
-            </>
-          )}
         </ul>
+        </nav>
 
         {/* RIGHT SIDE */}
         <div className={styles.rightSection}>
