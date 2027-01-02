@@ -377,3 +377,266 @@
     border-radius: 12px;
   }
 }
+
+.mainHeader {
+  position: sticky;
+  background: rgba(15, 22, 30, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.navbar {
+  max-width: 1320px;
+  min-height: 72px;
+  padding: 10px 28px;
+  gap: 24px;
+}
+
+.leftSection {
+  gap: 0;
+}
+
+.logo {
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.logo video {
+  display: block;
+  width: 106px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.onlineBadge {
+  margin-left: 12px;
+  border: 1px solid rgba(164, 213, 206, 0.14);
+  background: rgba(164, 213, 206, 0.08);
+  color: #a4d5ce;
+}
+
+.navigation {
+  flex: 1;
+  min-width: 0;
+}
+
+.middleSection {
+  justify-content: center;
+  gap: clamp(13px, 2vw, 26px);
+}
+
+.navLink {
+  padding: 10px 0;
+  color: rgba(235, 239, 240, 0.72);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.navLink:hover,
+.active {
+  color: #b7ddd7;
+}
+
+.active::after {
+  bottom: 3px;
+  height: 2px;
+  background: #a4d5ce;
+}
+
+.moreItem {
+  position: relative;
+}
+
+.moreChevron {
+  margin-left: 5px;
+  font-size: 0.64rem;
+  transition: transform 0.18s ease;
+}
+
+.moreOpen .moreChevron {
+  transform: rotate(180deg);
+}
+
+.moreMenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -14px;
+  z-index: 20;
+  display: grid;
+  min-width: 180px;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #171f29;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.moreMenu button {
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(235, 239, 240, 0.8);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.moreMenu button:hover,
+.moreMenu button.active {
+  background: rgba(164, 213, 206, 0.09);
+  color: #b7ddd7;
+}
+
+.moreMenu .active::after {
+  display: none;
+}
+
+.rightSection {
+  gap: 12px;
+}
+
+.searchInput {
+  width: 180px;
+  padding: 9px 13px 9px 34px;
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #f0f2f3;
+  font-size: 0.81rem;
+}
+
+.searchInput:focus {
+  border-color: rgba(164, 213, 206, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.searchIcon {
+  left: 12px;
+  color: rgba(235, 239, 240, 0.5);
+}
+
+.btn {
+  min-height: 37px;
+  padding: 0 15px;
+  border: 1px solid rgba(164, 213, 206, 0.44);
+  border-radius: 8px;
+  color: #b7ddd7;
+  font-size: 0.8rem;
+}
+
+.btn:hover {
+  background: #a4d5ce;
+  color: #10211f;
+  transform: none;
+}
+
+.navLink:focus-visible,
+.moreMenu button:focus-visible,
+.btn:focus-visible,
+.logo:focus-visible,
+.searchInput:focus-visible {
+  outline: 2px solid #a4d5ce;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+  .navbar {
+    gap: 14px;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .middleSection {
+    gap: 14px;
+  }
+
+  .searchInput {
+    width: 140px;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 66px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 8px 16px 10px;
+    gap: 8px 12px;
+  }
+
+  .leftSection {
+    order: 1;
+  }
+
+  .rightSection {
+    order: 2;
+  }
+
+  .navigation {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .middleSection {
+    justify-content: flex-start;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 0 0 2px;
+    scrollbar-width: none;
+  }
+
+  .middleSection::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navLink {
+    font-size: 0.79rem;
+  }
+
+  .searchInput {
+    width: clamp(100px, 26vw, 160px);
+  }
+
+  .onlineBadge {
+    display: none;
+  }
+
+  .moreMenu {
+    top: auto;
+    bottom: calc(100% + 8px);
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (max-width: 440px) {
+  .navbar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .logo video {
+    width: 88px;
+    height: 42px;
+  }
+
+  .rightSection {
+    gap: 8px;
+  }
+
+  .searchInput {
+    width: 108px;
+  }
+
+  .btn {
+    min-height: 34px;
+    padding: 0 10px;
+  }
+
+  .middleSection {
+    gap: 17px;
+  }
+}
