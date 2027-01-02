@@ -1,143 +1,307 @@
 # 🎬 MovieMate
 
-MovieMate is a modern **full-stack movie & TV show discovery platform** built with **React.js, Node.js, Express.js, MongoDB, PostgreSQL, Prisma, and Socket.io**. It delivers a seamless, interactive experience for discovering movies, tracking watch activity, receiving personalized recommendations, and engaging with other users in real time.
+![MERN Stack](https://img.shields.io/badge/Stack-MERN-blue)
+![React](https://img.shields.io/badge/Frontend-React%20%7C%20Vite-61DAFB)
+![JWT](https://img.shields.io/badge/Auth-JWT%20%7C%20Google_OAuth-green)
+![Socket.IO](https://img.shields.io/badge/RealTime-Socket.IO-black)
+![AI](https://img.shields.io/badge/AI-Semantic_Search%20%7C%20FastAPI-purple)
+![Deploy](https://img.shields.io/badge/Deploy-Render%20%7C%20Vercel-orange)
+
+**MovieMate** is a full-stack movie and TV discovery platform that combines TMDB data, semantic search, personalized recommendations, real-time social features, and a clean, responsive viewing experience.
+
+It helps users discover titles, save favorites, maintain a watchlist, leave ratings and notes, join watch parties, compare analytics, and find personalized recommendations based on their activity.
+
+---
+
+## 🎯 The Engineering Challenge
+
+> *How do you turn a large third-party movie catalog into a fast, personalized, real-time discovery experience—not just another browse-and-search CRUD application?*
+
+MovieMate answers this with three connected systems:
+
+1. **The Data Layer:** TMDB responses are proxied through the Express backend, cached with Redis when available, and converted into a single product experience.
+2. **The Intelligence Layer:** Natural-language queries are ranked with dense concept embeddings, cosine similarity, genre context, and a FastAPI recommender service.
+3. **The Real-Time Layer:** Socket.IO powers watch-party rooms, live presence, notifications, comments, and synchronized discovery activity.
 
 ---
 
 ## 🌐 Live Demo
 
 | Service | URL |
-|---------|-----|
-| **Frontend (Vercel)** | [https://movie-mate-seven-nu.vercel.app/](https://movie-mate-seven-nu.vercel.app/) |
-| **Backend (Render)** | [https://moviemate-l4ts.onrender.com/](https://moviemate-l4ts.onrender.com/) |
+|---|---|
+| **Frontend** | [https://movie-mate-seven-nu.vercel.app](https://movie-mate-seven-nu.vercel.app/) |
+| **Backend** | [https://moviemate-l4ts.onrender.com](https://moviemate-l4ts.onrender.com/) |
 
 ---
 
+## 🚀 Core Features
 
+### 🔎 Discovery and Search
+- Browse trending movies, top-rated titles, popular TV shows, and upcoming releases.
+- Search the TMDB catalog by title or keyword.
+- Use natural-language AI search for concepts such emotional mood, genre, theme, or story style.
+- Open detailed movie and series pages with posters, ratings, trailers, and streaming availability.
 
-<img width="1902" height="908" alt="Screenshot 2026-10-06 100241" src="https://github.com/user-attachments/assets/bfced89e-d2e9-4518-8cb7-5bed186b6eb0" />
-
-
----
-
-## ✨ Key Features
-
-### 🔐 Authentication & Security
-- **🔐 Google OAuth 2.0** – One-click sign-in with Google accounts
-- **✉️ Email/Password Login** – Traditional login with secure password hashing
-- **🛡️ JWT Authentication** – Secure access & refresh token system
-- **👤 User Profiles** – Customizable profiles with avatar upload
-
-### 🔎 Discovery & Search
-- **Live Movie Search** – Dynamic filtering with instant results
-- **Browse Movies & TV Shows** – Dedicated sections for movies and series
-- **🎞️ Spotlight Carousel** – Interactive hero banner slider with trending content
+### 🧠 AI and Personalization
+- Semantic movie search using dense embeddings and cosine similarity.
+- Taste profiles built from favorites, watch history, watchlists, notes, and reviews.
+- Hybrid recommendations that combine content signals, genre affinity, recent activity, and collaborative signals.
+- Taste-shift detection highlights rising and fading genre preferences.
 
 ### 📚 Personal Library
-- **⭐ Watchlist & Favorites** – Save and manage favorite movies
-- **📜 Recently Viewed** – Automatically tracks user watch history
-- **📝 Movie Notes & Ratings** – Personal notes and ratings for movies
-- **🎯 Personalized Recommendations** – AI-driven suggestions based on user activity
+- Save movies and TV shows to a watchlist.
+- Mark favorites and maintain recently viewed history.
+- Add ratings and personal notes.
+- Create and manage custom movie lists.
 
-### 💬 Real-Time Engagement
-- **💬 Live Comments** – Real-time comments powered by Socket.io
-- **🔔 Real-Time Notifications** – Live notifications for user activities
-- **🍿 Private Watch Parties** – Invite-code rooms with synchronized playback, live participants, and chat
+### 💬 Social and Real-Time Features
+- Live comments and movie reviews.
+- Socket.IO notifications for library and review activity.
+- Watch-party rooms with invite codes and live participant state.
+- Real-time synchronized chat and playback events.
 
-### 🧠 Movie Intelligence
-- **Natural-Language Movie Search** – TMDB results ranked with synonym-expanded concept vectors and cosine similarity
-- **Taste-Based Recommendations** – Combines genres from your history, favorites, and watchlist with movie ratings and popularity, and explains each pick
+### 📊 Analytics and Administration
+- User analytics for ratings, favorites, activity, and library trends.
+- Backend monitoring for response time, traffic, cache status, and error metrics.
+- Prometheus-compatible metrics output.
+- Role-protected admin dashboards and moderation tools.
 
-### 📊 Analytics & Insights
-- **📊 Analytics Dashboard** – Visual graphs and insights based on watch activity
-- **📺 Where to Watch** – Shows OTT platform availability for movies
+### 🔐 Authentication and Security
+- Email/password authentication with bcrypt password hashing.
+- JWT access and refresh token support.
+- Google OAuth 2.0 login.
+- Role-based admin authorization.
+- Configurable rate limiting with Redis and in-memory fallback.
 
-### 🖼️ User Profile
-- **🖼️ Avatar Upload** – Upload real profile photos
-- **📱 Fully Responsive UI** – Optimized for desktop, tablet, and mobile
-
-### 🧪 Quality & Deployment
-- **🚀 Deployment Ready** – Production-ready deployment on Render and Vercel
-
----
-
-## 🧩 Tech Stack
-
-### 🎨 Frontend
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
-![CSS Modules](https://img.shields.io/badge/CSS_Modules-000000?style=for-the-badge&logo=cssmodules&logoColor=white)
-![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chart.js&logoColor=white)
-![Recharts](https://img.shields.io/badge/Recharts-22B5BF?style=for-the-badge&logo=recharts&logoColor=white)
-![Google OAuth](https://img.shields.io/badge/Google_OAuth-4285F4?style=for-the-badge&logo=google&logoColor=white)
-
-### ⚙️ Backend
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express&logoColor=white)
-![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socket.io&logoColor=white)
-
-### 🗄️ Database
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=for-the-badge&logo=mongoose&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
-
-### 🔐 Authentication
-![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
-![bcrypt](https://img.shields.io/badge/bcrypt-003A70?style=for-the-badge&logo=letsencrypt&logoColor=white)
-![Google Auth](https://img.shields.io/badge/Google_Auth_Library-4285F4?style=for-the-badge&logo=google&logoColor=white)
-
-### 🎬 API
-![TMDB](https://img.shields.io/badge/TMDB_API-01B4E4?style=for-the-badge&logo=themoviedatabase&logoColor=white)
-
-### 🚀 Deployment
-![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+### 🎨 Frontend and UI/UX
+- Refined dark slate and soft teal visual system.
+- Responsive desktop, tablet, and mobile layouts.
+- Compact navbar with a More menu for secondary and account features.
+- Keyboard focus states, labeled controls, and reduced-motion support.
+- Carousel, modal, notification, loading, and empty states.
 
 ---
 
-## 📋 Tech Stack Overview
+## 🛠️ Tech Stack
 
-| Category | Technology | Purpose |
-|----------|------------|---------|
-| **Frontend** | React.js (Vite) | UI and component architecture |
-| | React Router | Client-side routing |
-| | CSS Modules | Component styling |
-| | Chart.js / Recharts | Data visualizations |
-| | @react-oauth/google | Google OAuth integration |
-| **Backend** | Node.js | Runtime environment |
-| | Express.js | REST API framework |
-| | Socket.io | Real-time communication |
-| **Database** | MongoDB + Mongoose | NoSQL database (users, library, sessions) |
-| | PostgreSQL + Prisma ORM | Relational database (comments) |
-| **Authentication** | JWT | Access and refresh token authentication |
-| | bcrypt | Password hashing |
-| | Google Auth Library | Google OAuth 2.0 verification |
-| **API** | TMDB API | Movie and TV show data |
-| **Deployment** | Render (Backend) | Server hosting |
-| | Vercel (Frontend) | Frontend hosting |
+| Layer | Technologies |
+|---|---|
+| **Frontend** | React 19, Vite, CSS Modules, Chart.js, React Hot Toast |
+| **Backend** | Node.js, Express 5, Socket.IO |
+| **Databases** | MongoDB + Mongoose, PostgreSQL + Prisma |
+| **Caching** | Redis with in-memory fallback |
+| **AI Service** | Python, FastAPI, Scikit-learn, NumPy, FAISS |
+| **Authentication** | JWT, bcrypt, Google OAuth 2.0 |
+| **Media Data** | TMDB API |
+| **Media Storage** | Cloudinary |
+| **Observability** | Custom metrics, request timing, Prometheus endpoint |
+| **Deployment** | Render, Vercel |
+
+---
+
+## 🧩 Architecture
+
+```text
+MovieMate/
+├── frontend/               # React 19 SPA
+│   ├── src/
+│   │   ├── api/            # REST and TMDB API clients
+│   │   ├── components/     # Navbar, cards, modals, dashboards
+│   │   ├── hooks/          # Library, analytics, comments, notifications
+│   │   ├── pages/          # Discovery and account pages
+│   │   └── styles/         # Global visual system
+│   └── vite.config.js
+│
+├── backend/                # Express API
+│   ├── controllers/        # Request and business logic
+│   ├── middleware/         # Auth, logging, monitoring, rate limits
+│   ├── models/             # Mongoose models
+│   ├── routes/             # REST route modules
+│   ├── services/           # TMDB, Redis, vectors, intelligence
+│   ├── socket/             # Watch-party Socket.IO handlers
+│   ├── prisma/             # PostgreSQL schema
+│   └── server.js
+│
+└── ml-service/             # Python AI service
+    ├── app/
+    │   ├── main.py         # FastAPI endpoints
+    │   ├── embeddings.py   # Vector indexing
+    │   └── recommender.py  # Taste profiles and recommendations
+    └── tests/
+```
+
+---
+
+## 📡 API Overview
+
+| Area | Base Path | Purpose |
+|---|---|---|
+| Authentication | `/api/auth` | Login, registration, refresh, Google OAuth |
+| Library | `/api/library` | Favorites, watchlist, and viewing history |
+| Notes | `/api/notes` | Personal ratings and notes |
+| Lists | `/api/lists` | Custom movie lists |
+| TMDB Proxy | `/api/tmdb` | Movies, TV, search, videos, providers |
+| Intelligence | `/api/intelligence` | Semantic search and recommendations |
+| Comments | `/api/comments` | Real-time comments |
+| Reviews | `/api/reviews` | Ratings and reviews |
+| Watch Parties | `/api/watch-party` | Room metadata and statistics |
+| Monitoring | `/api/monitoring` | Health, metrics, Prometheus, cache controls |
+| Admin | `/api/admin` | Protected administrative operations |
+
+---
+
+## 🧪 Testing
+
+The repository includes Jest and Node test suites for authentication, API behavior, notes, reports, movie intelligence, and watch parties.
+
+```bash
+# Backend tests
+cd backend
+npm test
+npm run test:unit
+
+# Frontend production build
+cd ../frontend
+npm run build
+npm run lint
+
+# ML service tests
+cd ../ml-service
+pytest
+```
+
+---
+
+## ⚙️ Local Setup
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+- MongoDB
+- PostgreSQL
+- Redis, optional
+- Python 3.10+
+- TMDB API token
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ankitparida-dev/MovieMate.git
+cd MovieMate
+```
+
+### 2. Configure the frontend
+
+Create `frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_SOCKET_URL=http://localhost:5000
+VITE_TMDB_TOKEN=your_tmdb_bearer_token
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
+```
+
+### 3. Configure the backend
+
+Create `backend/.env`:
+
+```env
+PORT=5000
+NODE_ENV=development
+
+MONGO_URI=mongodb://localhost:27017/moviemate
+DATABASE_URL=postgresql://user:password@localhost:5432/moviemate
+
+JWT_SECRET=replace_with_a_long_random_secret
+JWT_REFRESH_SECRET=replace_with_another_long_random_secret
+GOOGLE_CLIENT_ID=your_google_oauth_client_id
+GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
+
+TMDB_API_TOKEN=your_tmdb_bearer_token
+ML_SERVICE_URL=http://localhost:8000
+
+REDIS_URL=
+ALLOWED_ORIGINS=http://localhost:5173
+```
+
+Optional integrations include Cloudinary, Brevo or Mailgun, Redis configuration, and pgvector synchronization.
+
+### 4. Start the services
+
+Terminal 1 - Backend:
+
+```bash
+cd backend
+npm install
+npx prisma generate
+npm run dev
+```
+
+Terminal 2 - Frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Terminal 3 - Optional ML service:
+
+```bash
+cd ml-service
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# macOS/Linux
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+Open `http://localhost:5173`.
 
 ---
 
 ## 🚀 Deployment
 
-| Service | Platform | URL |
-|---------|----------|-----|
-| **Frontend** | Vercel | [https://movie-mate-seven-nu.vercel.app/](https://movie-mate-seven-nu.vercel.app/) |
-| **Backend** | Render | [https://moviemate-l4ts.onrender.com/](https://moviemate-l4ts.onrender.com/) |
+| Service | Platform |
+|---|---|
+| **Frontend** | Vercel |
+| **Backend** | Render |
+| **MongoDB** | MongoDB Atlas or another managed MongoDB provider |
+| **PostgreSQL** | Managed PostgreSQL with Prisma |
+| **Redis** | Optional managed Redis |
+| **ML Service** | Render, Railway, or another FastAPI-compatible host |
+
+Set all corresponding environment variables in each hosting provider. Keep API tokens and OAuth secrets server-side or in protected environment variables.
+
+---
+
+## 📈 Observability
+
+- `GET /api/ping` - lightweight availability check
+- `GET /api/monitoring/health` - database, Redis, and ML service health
+- `GET /api/monitoring/metrics` - dashboard metrics payload
+- `GET /api/monitoring/prometheus` - Prometheus text metrics
+- `POST /api/monitoring/cache/flush` - admin-only TMDB cache flush
 
 ---
 
 ## 📄 License
 
-This project is for educational purposes. TMDB API usage complies with their terms of service.
+This project is intended for educational and portfolio use. Movie and TV metadata is provided through TMDB and remains subject to TMDB terms of use.
 
 ---
 
 ## 🙏 Acknowledgments
 
-- [TMDB](https://www.themoviedb.org/) – Movie data API
-- [Chart.js](https://www.chartjs.org/) – Analytics charts
-- [Font Awesome](https://fontawesome.com/) – Icons
-- [Google Cloud](https://cloud.google.com/) – OAuth 2.0 authentication
+- [TMDB](https://www.themoviedb.org/) - Movie and TV data
+- [Socket.IO](https://socket.io/) - Real-time communication
+- [FastAPI](https://fastapi.tiangolo.com/) - Intelligence service
+- [Chart.js](https://www.chartjs.org/) - Analytics visualizations
+- [Cloudinary](https://cloudinary.com/) - Media storage
+- [Google OAuth](https://developers.google.com/identity/protocols/oauth2) - Social authentication
